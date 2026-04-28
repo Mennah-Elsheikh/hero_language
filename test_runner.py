@@ -4,8 +4,8 @@ Diagnostic runner — prints exact lex/parse result for the sample.
 import sys, os, io
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 sys.path.insert(0, os.path.dirname(__file__))
-from non_recursive_descent.script import Scanner
-from recursive_descent.parser2 import Parser2 as Parser
+from non_recursive_descent.scanner import Scanner
+from recursive_descent.parser import Parser
 
 SAMPLE = """\
 # HeroScript 2.0 - The Dragon's Gauntlet

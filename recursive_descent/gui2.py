@@ -11,9 +11,7 @@ from tkinter import ttk, scrolledtext
 import sys, os, re, math, random
 import winsound
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
-from non_recursive_descent.script import (Scanner, PRODUCTIONS,
-                    compute_first, compute_follow,
-                    EPSILON,
+from recursive_descent.scanner import (Scanner,
                     TT_NUMBER, TT_STRING, TT_ID,
                     TT_ASSIGN, TT_SEMI, TT_PLUS, TT_MINUS,
                     TT_STAR, TT_SLASH, TT_GT, TT_GTE,
@@ -25,7 +23,10 @@ from non_recursive_descent.script import (Scanner, PRODUCTIONS,
                     TT_BESTOW, TT_FORGE_SPELL, TT_GUILD,
                     TT_RECRUIT, TT_INVENTORY, TT_EOF,
                     TT_TRUE, TT_FALSE)
-from recursive_descent.parser2 import Parser2
+from non_recursive_descent.parser import (PRODUCTIONS,
+                    compute_first, compute_follow,
+                    EPSILON)
+from recursive_descent.parser import Parser
 from interpreter import Interpreter
 
 # ── Palette (same as gui.py) ─────────────────────────────────────
@@ -834,7 +835,7 @@ RESERVED KEYWORDS (cannot be used as identifiers)
         self.status_var.set("⚙️  Parsing (recursive descent)...")
         self.update_idletasks()
 
-        parser = Parser2(tokens)
+        parser = Parser(tokens)
         ok     = parser.parse()
 
         for row in self.parse_tree.get_children():

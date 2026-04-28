@@ -10,9 +10,7 @@ from tkinter import ttk, scrolledtext
 import sys, os, re, math, random
 import winsound
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
-from non_recursive_descent.script import (Scanner, Parser, PRODUCTIONS,
-                    compute_first, compute_follow,
-                    build_table, EPSILON,
+from non_recursive_descent.scanner import (Scanner,
                     TT_NUMBER, TT_STRING, TT_ID,
                     TT_ASSIGN, TT_SEMI, TT_PLUS, TT_MINUS,
                     TT_STAR, TT_SLASH, TT_GT, TT_GTE,
@@ -24,6 +22,9 @@ from non_recursive_descent.script import (Scanner, Parser, PRODUCTIONS,
                     TT_BESTOW, TT_FORGE_SPELL, TT_GUILD,
                     TT_RECRUIT, TT_INVENTORY, TT_EOF,
                     TT_TRUE, TT_FALSE)
+from non_recursive_descent.parser import (Parser, PRODUCTIONS,
+                    compute_first, compute_follow,
+                    build_table, EPSILON)
 from interpreter import Interpreter
 
 # ── Palette ──────────────────────────────────────────────────────

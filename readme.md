@@ -94,11 +94,13 @@ GUILD Dragon {
 The project has recently been refactored and now supports two different parser implementations alongside an active interpreter.
 
 ### 1. `recursive_descent/` — Modern Engine
-- **`parser2.py`**: A fully functional Recursive Descent Parser. Provides context-aware, actionable error messages and precise syntax validation.
+- **`scanner.py`**: The Lexer for the recursive descent engine.
+- **`parser.py`**: A fully functional Recursive Descent Parser. Provides context-aware, actionable error messages and precise syntax validation.
 - **`gui2.py`**: The modernized IDE. Features a more spacious output viewing experience, enhanced syntax highlighting, and an **8-bit auditory feedback system** (`winsound`) that provides clear success/failure cues during the compilation process.
 
 ### 2. `non_recursive_descent/` — Legacy Engine
-- **`script.py`**: Contains the Lexer (Scanner) and the original LL(1) Non-Recursive Table-Driven Parser. Computes FIRST and FOLLOW sets automatically and builds the Parse Table dynamically.
+- **`scanner.py`**: Contains the Lexer (Scanner) and keyword definitions.
+- **`parser.py`**: Contains the LL(1) Non-Recursive Table-Driven Parser. Computes FIRST and FOLLOW sets automatically and builds the Parse Table dynamically.
 - **`gui.py`**: The legacy IDE showing the LL(1) stack, Parse Log, Parse Table, and Grammar details.
 
 ### 3. Core Execution (`/`)
@@ -112,11 +114,13 @@ The project has recently been refactored and now supports two different parser i
 | File / Directory | Purpose |
 |------------------|---------|
 | `recursive_descent/` | Directory for the modern parser engine |
-| ├── `parser2.py` | Context-aware recursive descent parser |
-| └── `gui2.py` | Enhanced IDE with auditory feedback |
+| ├── `scanner.py` | Lexer for the recursive descent engine |
+| ├── `parser.py`  | Context-aware recursive descent parser |
+| └── `gui2.py`    | Enhanced IDE with auditory feedback |
 | `non_recursive_descent/` | Directory for the legacy LL(1) engine |
-| ├── `script.py` | Lexer + LL(1) table-driven parser |
-| └── `gui.py` | Legacy Tkinter IDE showing parse tables |
+| ├── `scanner.py` | Lexer for the LL(1) engine |
+| ├── `parser.py`  | LL(1) table-driven parser |
+| └── `gui.py`     | Legacy Tkinter IDE showing parse tables |
 | `interpreter.py` | Tree-walking interpreter |
 | `test_runner.py` | CLI diagnostic / test runner |
 | `readme.md` | This documentation file |

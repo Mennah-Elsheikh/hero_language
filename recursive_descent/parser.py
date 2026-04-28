@@ -15,7 +15,7 @@ Log format (parser.log):
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
-from non_recursive_descent.script import (
+from recursive_descent.scanner import (
     TT_EOF,
     TT_SUMMON, TT_CAST, TT_BATTLE, TT_QUEST, TT_OTHERWISE,
     TT_LOOT, TT_SLAY, TT_BESTOW, TT_FORGE_SPELL, TT_GUILD,
@@ -61,12 +61,12 @@ class ParseError(Exception):
 # ═════════════════════════════════════════════════════════════════
 #  RECURSIVE DESCENT PARSER
 # ═════════════════════════════════════════════════════════════════
-class Parser2:
+class Parser:
     """
     Recursive-descent predictive parser for HeroScript 2.0.
 
     Usage:
-        parser = Parser2(tokens)
+        parser = Parser(tokens)
         ok = parser.parse()
         # parser.log   — list of step dicts
         # parser.error — error string (if not ok)

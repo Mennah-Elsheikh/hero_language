@@ -5,7 +5,7 @@ collects output from LOOT / SLAY statements.
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(__file__))
-from non_recursive_descent.script import (
+from non_recursive_descent.scanner import (
     TT_EOF, TT_SUMMON, TT_CAST, TT_BATTLE, TT_QUEST,
     TT_OTHERWISE, TT_LOOT, TT_SLAY, TT_BESTOW,
     TT_FORGE_SPELL, TT_GUILD, TT_INVENTORY,
